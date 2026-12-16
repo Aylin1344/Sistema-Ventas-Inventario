@@ -202,11 +202,37 @@ Clase principal:
 
 También se puede abrir el proyecto Maven desde NetBeans o IntelliJ IDEA y ejecutar la clase principal.
 
+
 ### 7. Acceso inicial
 
-La base de datos distribuida contiene únicamente la estructura.
+Para probar el sistema, importar el archivo:
 
-La configuración del primer usuario de la aplicación y los datos de demostración se encuentran pendientes de documentación.
+`database/datos_demo.sql`
+
+Este script incluye un usuario administrador,
+la configuración inicial del comercio y cinco
+productos ficticios.
+
+| Credencial | Valor |
+|---|---|
+| Usuario | admin_demo |
+| Contraseña | ComercialDemo2026! |
+| Rol | ADMINISTRADOR |
+
+Las credenciales son exclusivamente para
+demostraciones en entornos locales.
+
+## Seguridad de contraseñas
+
+El sistema utiliza BCrypt con un factor de costo
+de 12 para generar y verificar hashes.
+
+- Longitud mínima de 8 caracteres.
+- Longitud máxima de 72 bytes.
+- Validación de usuarios duplicados.
+- Validación de roles.
+- Verificación de cuentas activas.
+- Protección de credenciales mediante variables de entorno.
 
 ## Contexto académico
 
