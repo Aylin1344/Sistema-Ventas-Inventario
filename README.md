@@ -3,93 +3,157 @@
 
 ## Descripción
 
-Comercial Fácil es un sistema de gestión empresarial desarrollado en Java y MySQL, orientado a la administración de ventas, productos e inventarios.
+Comercial Fácil es una aplicación de escritorio desarrollada en Java y MySQL, orientada a la gestión de ventas, productos, inventarios, usuarios y comprobantes comerciales.
 
-El proyecto aplica programación orientada a objetos, principios SOLID y patrones de diseño GoF, con el objetivo de mejorar la mantenibilidad, escalabilidad y organización del software.
+El sistema aplica programación orientada a objetos, principios SOLID, patrones de diseño GoF y una arquitectura modular para facilitar la mantenibilidad y ampliación del software.
+
+## Funcionalidades principales
+
+- Inicio de sesión de usuarios.
+- Gestión de usuarios y roles.
+- Administración de productos.
+- Gestión de ventas y detalle de ventas.
+- Control de stock.
+- Registro de movimientos de inventario.
+- Gestión de comprobantes.
+- Configuración del sistema.
 
 ## Tecnologías utilizadas
 
-- Java 23
-- MySQL
-- JDBC
-- Apache Maven
-- MySQL Connector/J 9.3.0
-- jBCrypt 0.4
-- Programación orientada a objetos
-- Principios SOLID
-- Patrones de diseño GoF
+| Tecnología | Aplicación |
+|---|---|
+| Java 23 | Lenguaje de programación |
+| Java Swing | Interfaz gráfica |
+| MySQL 8.4 | Base de datos relacional |
+| JDBC | Conexión y persistencia de datos |
+| Apache Maven | Gestión de dependencias y compilación |
+| MySQL Connector/J 9.3.0 | Conector de base de datos |
+| jBCrypt 0.4 | Dependencia para hashing de contraseñas |
+| SQL | Consultas y operaciones de datos |
 
-## Patrones de diseño implementados
+## Patrones de diseño
 
-El sistema incorpora seis patrones de diseño GoF,
-distribuidos en tres categorías, con el objetivo de
-reducir el acoplamiento, mejorar la mantenibilidad
-y facilitar la ampliación del software.
+El proyecto incorpora seis patrones de diseño, organizados en tres categorías.
 
 ### Patrones creacionales
 
-- **Singleton:** Control de instancias únicas.
-- **Factory:** Centralización de la creación de objetos.
+- Singleton: control de instancias únicas.
+- Factory: centralización de la creación de objetos.
 
 ### Patrones estructurales
 
-- **Facade:** Simplificación de operaciones complejas
-  mediante una interfaz unificada.
-- **Proxy:** Control de acceso a objetos y operaciones.
+- Facade: simplificación de operaciones complejas.
+- Proxy: control de acceso a objetos y operaciones.
 
 ### Patrones de comportamiento
 
-- **Observer:** Notificación automática de cambios
-  entre componentes del sistema.
-- **State:** Gestión del comportamiento de los objetos
-  según su estado.
+- Observer: notificación de cambios entre componentes.
+- State: gestión del comportamiento según el estado de los objetos.
 
-## Arquitectura del sistema
+### Patrón de persistencia
 
-El proyecto presenta una organización modular
-basada en la separación de responsabilidades.
-
-| Paquete | Responsabilidad |
-|---|---|
-| dao | Acceso a datos y persistencia |
-| modelo | Entidades del dominio |
-| patrones | Implementación de patrones GoF |
-| principal | Punto de entrada del sistema |
-| servicio | Lógica de negocio |
-| vista | Interfaz gráfica de usuario |
+- DAO (Data Access Object): separación del acceso a datos y la lógica de negocio.
 
 ## Principios de desarrollo
 
 - Programación orientada a objetos.
 - Principios SOLID.
 - Separación de responsabilidades.
+- Arquitectura modular.
 - Bajo acoplamiento.
 - Alta cohesión.
 - Reutilización de código.
-- Arquitectura modular.
 
-## Persistencia y acceso a datos
+## Organización del proyecto
 
-El sistema utiliza MySQL como gestor de base de datos
-y JDBC para la comunicación entre la aplicación y
-la base de datos.
+```text
+ComercialFacil/
+├── database/
+│   └── comercialfacil.sql
+├── src/
+│   └── main/
+│       └── java/
+│           └── com/comercialfacil/
+│               ├── dao/
+│               ├── modelo/
+│               ├── patrones/
+│               │   ├── facade/
+│               │   ├── factory/
+│               │   ├── observer/
+│               │   ├── proxy/
+│               │   ├── singleton/
+│               │   └── state/
+│               ├── principal/
+│               ├── servicio/
+│               └── vista/
+├── .gitignore
+├── pom.xml
+└── README.md
+```
 
-La capa de persistencia se organiza mediante el
-patrón DAO (Data Access Object), separando el acceso
-a datos de la lógica de negocio.
+## Arquitectura del sistema
 
-### Módulos de acceso a datos
+| Paquete | Responsabilidad |
+|---|---|
+| dao | Acceso a datos y persistencia |
+| modelo | Entidades del dominio |
+| patrones | Implementación de patrones de diseño |
+| principal | Punto de entrada de la aplicación |
+| servicio | Lógica de negocio |
+| vista | Interfaces gráficas de usuario |
 
-- Gestión de productos.
-- Gestión de ventas y detalle de ventas.
-- Gestión de usuarios.
-- Gestión de comprobantes.
-- Movimientos de inventario.
-- Configuración del sistema.
+## Seguridad
 
-## Configuración de la base de datos
+El sistema incorpora buenas prácticas de seguridad y gestión de datos:
 
-El sistema utiliza MySQL mediante JDBC.
+- Credenciales de MySQL protegidas mediante variables de entorno.
+- Consultas parametrizadas mediante PreparedStatement.
+- Almacenamiento de hashes de contraseñas.
+- Gestión de roles y estados de usuarios.
+- Desactivación lógica de cuentas.
+- Liberación automática de recursos JDBC.
+- Validación de conexión antes de iniciar la aplicación.
+
+## Requisitos del sistema
+
+- JDK 23.
+- Apache Maven.
+- MySQL Server 8.4.
+- Apache NetBeans o IntelliJ IDEA (opcional).
+- Git (opcional).
+
+## Instalación y configuración
+
+### 1. Descargar el proyecto
+
+Descargar el repositorio mediante Code > Download ZIP y descomprimirlo en una carpeta local.
+
+### 2. Configurar la base de datos
+
+Importar el archivo:
+
+`database/comercialfacil.sql`
+
+El script contiene la estructura de la base de datos sin registros comerciales ni datos personales.
+
+Importar únicamente en una instalación nueva, ya que contiene instrucciones DROP TABLE.
+
+### 3. Crear el usuario de MySQL
+
+Desde una conexión administrativa de MySQL, crear un usuario local para la aplicación.
+
+```sql
+CREATE USER 'comercial_app'@'localhost'
+IDENTIFIED BY 'TU_CONTRASENA_SEGURA';
+
+GRANT SELECT, INSERT, UPDATE, DELETE
+ON comercialfacildb.*
+TO 'comercial_app'@'localhost';
+```
+
+Reemplazar TU_CONTRASENA_SEGURA por una contraseña propia.
+
+### 4. Configurar la conexión
 
 | Parámetro | Valor |
 |---|---|
@@ -100,81 +164,49 @@ El sistema utiliza MySQL mediante JDBC.
 | Zona horaria | America/Lima |
 | Variable de entorno | COMERCIAL_DB_PASSWORD |
 
-### Seguridad de credenciales
-
-La contraseña de la base de datos se obtiene mediante
-la variable de entorno COMERCIAL_DB_PASSWORD, evitando
-almacenar credenciales sensibles en el código fuente.
-
-### Configuración en Windows (PowerShell)
+### Windows (PowerShell)
 
 ```powershell
 $env:COMERCIAL_DB_PASSWORD = "tu_contraseña"
 ```
 
-### Configuración en Linux o macOS
+### Linux o macOS
 
 ```bash
 export COMERCIAL_DB_PASSWORD="tu_contraseña"
 ```
 
-La contraseña configurada debe coincidir con la del
-usuario comercial_app en MySQL.
+La contraseña debe coincidir con la configurada en MySQL.
 
-La aplicación debe ejecutarse desde la misma terminal
-o desde un entorno que tenga configurada esta variable.
+En sistemas sensibles a mayúsculas y minúsculas, verificar que el nombre de la base de datos y las tablas coincidan con los utilizados en el código Java.
 
-## Base de datos
+### 5. Compilar el proyecto
 
-El sistema utiliza MySQL 8.4 como gestor de base
-de datos relacional y JDBC para la persistencia
-de información.
+Desde la carpeta principal del proyecto:
 
-La base de datos ComercialFacilDB está compuesta
-por siete tablas:
+```bash
+mvn clean package
+```
 
-- usuario
-- producto
-- venta
-- detalleventa
-- comprobante
-- movimientoinventario
-- configuracion
+### 6. Ejecutar la aplicación
 
-### Características
+Desde la misma terminal donde se configuró la variable de entorno:
 
-- Claves primarias y foráneas.
-- Integridad referencial.
-- Restricciones CHECK.
-- Control de stock y precios.
-- Cálculo automático de subtotales.
-- Gestión de roles de usuario.
-- Control de estados de ventas.
-- Almacenamiento de hashes de contraseñas.
+```bash
+mvn exec:java
+```
 
-### Script SQL
+Clase principal:
 
-La estructura de la base de datos se encuentra en:
+`com.comercialfacil.principal.ComercialFacil`
 
-`database/comercialfacil.sql`
+También se puede abrir el proyecto Maven desde NetBeans o IntelliJ IDEA y ejecutar la clase principal.
 
-El script contiene únicamente la estructura de
-la base de datos, sin información personal ni
-registros comerciales.
+### 7. Acceso inicial
 
-Importar únicamente en una instalación nueva,
-ya que contiene instrucciones DROP TABLE.
+La base de datos distribuida contiene únicamente la estructura.
 
-## Organización del proyecto
-
-| Paquete | Responsabilidad |
-|---|---|
-| dao | Acceso a datos |
-| modelo | Entidades del sistema |
-| patrones | Patrones de diseño |
-| principal | Inicio de la aplicación |
-| servicio | Lógica de negocio |
-| vista | Interfaz de usuario |
+La configuración del primer usuario de la aplicación y los datos de demostración se encuentran pendientes de documentación.
 
 ## Contexto académico
 
@@ -182,6 +214,10 @@ Proyecto desarrollado en el curso de Patrones de Diseño de la carrera de Ingeni
 
 ## Desarrolladora participante
 
-Aylin Elizabeth Condor Mendez
+**Aylin Elizabeth Condor Mendez**
+
+- GitHub: https://github.com/Aylin1344
+- Universidad Tecnológica del Perú
+- Ingeniería de Sistemas e Informática
 
 2026
